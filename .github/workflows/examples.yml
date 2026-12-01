@@ -1,0 +1,25 @@
+# Runs the no-key search examples against the live API on every push, so they
+# can't go stale without anyone noticing. No schedule, on purpose.
+name: examples
+
+on: push
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: curl
+        run: bash examples/search.sh "coin pickup" | grep -q "https://soundza.com/sound/"
+      - name: JavaScript
+        run: node examples/search.mjs "door slam" | grep -q "https://soundza.com/sound/"
+      - name: Python
+        run: python examples/search.py "footsteps wood" | grep -q "https://soundza.com/sound/"
+      - name: README snippet
+        run: curl -sf "https://api.soundza.com/v1/sounds/search?q=coin+pickup&type=sound_effect&per_page=5" | grep -q '"sounds"'

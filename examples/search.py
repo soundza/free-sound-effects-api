@@ -1,0 +1,36 @@
+"""Search soundza (https://soundza.com) for free sound effects, and download the
+first result if SOUNDZA_API_KEY is set. Python 3.8+, standard library only.
+
+Usage: python3 examples/search.py "coin pickup"
+Docs: https://soundza.com/developers
+"""
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+
+API = "https://api.soundza.com/v1"
+query = sys.argv[1] if len(sys.argv) > 1 else "coin pickup"
+key = os.environ.get("SOUNDZA_API_KEY")
+
+# Search: no key needed (up to 3 pages of 20 results without one).
+params = urllib.parse.urlencode({"q": query, "type": "sound_effect", "per_page": 5})
+with urllib.request.urlopen(f"{API}/sounds/search?{params}") as res:
+    sounds = json.load(res)["sounds"]
+if not sounds:
+    sys.exit(f'No sounds for "{query}"')
+
+for s in sounds:
+    print(f'{s["id"]}  {s["title"]}  ({s["duration"]}s)  {s["url"]}')
+
+# Download: needs a free key from https://soundza.com/developers/keys
+if key:
+    sound = sounds[0]
+    req = urllib.request.Request(f'{API}/sounds/{sound["id"]}/file')
+    # Unredirected, so the key isn't sent on to the storage host the file redirects to.
+    req.add_unredirected_header("Authorization", f"Bearer {key}")
+    name = f'{sound["url"].rsplit("/", 1)[-1]}.{sound.get("file_extension") or "wav"}'
+    with urllib.request.urlopen(req) as res, open(name, "wb") as f:
+        f.write(res.read())
+    print(f"Saved {name}")
