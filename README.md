@@ -2,6 +2,8 @@
 
 Free sound effects and music for games, videos and apps, free for commercial use with no attribution. Search and download through the website, the API or the MCP server; AI generation is free up to a weekly limit.
 
+Looking for a **Freesound API alternative**? Every sound here is free for commercial use with no attribution, so there's no per-sound license to track, and downloads take one API key instead of an OAuth flow.
+
 This repo has short, working examples for the [soundza API and MCP server](https://soundza.com/developers). The full docs, limits and every search filter are on [soundza.com/developers](https://soundza.com/developers).
 
 - **Try it with no key:** 20 sample sounds list and download as full files with no key and no account. Search works without a key too (up to 3 pages of 20 results).
