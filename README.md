@@ -159,8 +159,6 @@ this.load.audio("coin", "assets/sounds/coins-pickup.wav");
 this.sound.play("coin");
 ```
 
-### MCP with a key
-
 ## Agent skill
 
 Prefer a skill to an MCP server? Our skill teaches Claude Code, Cursor and other agents to list the sounds a project needs, let you pick from previews, and download only what you chose:
