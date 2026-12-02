@@ -60,7 +60,10 @@ func _save(sound: Dictionary, key: String) -> void:
 		if header.to_lower().begins_with("location:"):
 			location = header.substr(9).strip_edges()
 	if location == "":
-		push_error("soundza download failed for %s: HTTP %d" % [sound["id"], result[1]])
+		# The API explains what went wrong, e.g. {"error": {"code": "invalid_key", ...}}.
+		var body = JSON.parse_string(result[3].get_string_from_utf8())
+		var message: String = body["error"]["message"] if body is Dictionary and body.has("error") else ""
+		push_error("soundza download failed for %s: HTTP %d %s" % [sound["id"], result[1], message])
 		http.queue_free()
 		return
 

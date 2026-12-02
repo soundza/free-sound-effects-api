@@ -159,6 +159,10 @@ this.load.audio("coin", "assets/sounds/coins-pickup.wav");
 this.sound.play("coin");
 ```
 
+## Building an app with a sound picker?
+
+Your app can search soundza from your server and let users add sounds, with either your app's own key or each user's free key. [soundza.com/developers/integrate](https://soundza.com/developers/integrate) explains both.
+
 ## Agent skill
 
 Prefer a skill to an MCP server? Our skill teaches Claude Code, Cursor and other agents to list the sounds a project needs, let you pick from previews, and download only what you chose:

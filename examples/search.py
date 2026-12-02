@@ -41,6 +41,14 @@ if key:
     # Unredirected, so the key isn't sent on to the storage host the file redirects to.
     req.add_unredirected_header("Authorization", f"Bearer {key}")
     name = f'{sound["url"].rsplit("/", 1)[-1]}.{sound.get("file_extension") or "wav"}'
-    with urllib.request.urlopen(req) as res, open(name, "wb") as f:
-        f.write(res.read())
+    try:
+        with urllib.request.urlopen(req) as res, open(name, "wb") as f:
+            f.write(res.read())
+    except urllib.error.HTTPError as e:
+        # The API explains what went wrong, e.g. {"error": {"code": "invalid_key", ...}}.
+        try:
+            message = json.load(e)["error"]["message"]
+        except Exception:
+            message = e.reason
+        sys.exit(f"Download failed (HTTP {e.code}): {message}")
     print(f"Saved {name}")
