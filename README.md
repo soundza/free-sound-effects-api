@@ -4,11 +4,78 @@ Free sound effects and music for games, videos and apps, free for commercial use
 
 This repo has short, working examples for the [soundza API and MCP server](https://soundza.com/developers). The full docs, limits and every search filter are on [soundza.com/developers](https://soundza.com/developers).
 
-- **Search** works without a key (up to 3 pages of 20 results).
-- **Downloading files** needs a free key from [soundza.com/developers/keys](https://soundza.com/developers/keys). Keep it on your server or build machine, never in a browser or a shipped game.
+- **Try it with no key:** 20 sample sounds list and download as full files with no key and no account. Search works without a key too (up to 3 pages of 20 results).
+- **Everything else** needs a free key from [soundza.com/developers/keys](https://soundza.com/developers/keys), or one sign-in through the MCP server. Keep a key on your server or build machine, never in a browser or a shipped game.
 - **Base URL:** `https://api.soundza.com/v1`. Send your key as `Authorization: Bearer <key>`.
 
-## curl
+## Try it with no key
+
+Twenty sample sounds download as real files with no key: a coin pickup, jump, UI click, success, error, notification, punch, explosion, laser, power-up, door, footstep, whoosh, transition, level complete, game over, pop, sparkle, an ambience loop and a music bed. They're released under CC0 at their source.
+
+```bash
+# List them (add ?q=coin to filter)
+curl "https://api.soundza.com/v1/sounds/samples"
+
+# Download one: no Authorization header. -L follows the redirect, -OJ saves it under its own name.
+curl -LOJ "https://api.soundza.com/v1/sounds/cmukc8kdxfng4cdvohnilvz9l/file"
+```
+
+Full script: [`examples/samples.sh`](examples/samples.sh).
+
+The list comes back like this (one sound shown, trimmed):
+
+```json
+{
+  "q": null,
+  "total": 20,
+  "sounds": [
+    {
+      "id": "cmukc8kdxfng4cdvohnilvz9l",
+      "url": "https://soundza.com/sound/bright-coin-pickup",
+      "title": "Bright Coin Pickup",
+      "description": "A bright, metallic chime that rings out instantly—classic arcade-style coin collection sound. Perfect for game pickups and reward feedback.",
+      "type": "sound_effect",
+      "duration": 0.14,
+      "tags": ["coin", "game", "arcade", "8-bit", "retro", "metallic"],
+      "file_extension": "wav",
+      "download_url": "https://api.soundza.com/v1/sounds/cmukc8kdxfng4cdvohnilvz9l/file",
+      "license": { "name": "Soundza Standard License", "url": "https://soundza.com/license" }
+    }
+  ],
+  "note": "These 20 sample sounds are released under CC0 at their source and download as full files with no key: fetch each download_url. Every other sound is free for commercial use, no attribution, and its file needs a free key.",
+  "keys_url": "https://soundza.com/developers/keys"
+}
+```
+
+Any other sound's file needs a key; without one you get `401 missing_key`.
+
+## Let your agent do it: Claude Code or Cursor
+
+The MCP server lets Claude Code, Cursor or another agent search and add sounds for you. You sign in once in the browser; there's no key to copy. Setup for other apps is on [soundza.com/developers](https://soundza.com/developers#connect).
+
+**Claude Code:**
+
+```bash
+claude mcp add --transport http soundza https://mcp.soundza.com/mcp/oauth
+```
+
+**Cursor:** add this to `~/.cursor/mcp.json`, then click Connect next to soundza in Cursor's MCP settings.
+
+```json
+{
+  "mcpServers": {
+    "soundza": { "url": "https://mcp.soundza.com/mcp/oauth" }
+  }
+}
+```
+
+Then ask for what you need, like "add a coin pickup and a jump sound to my game". Without signing in, the agent can still search and download the 20 sample sounds.
+
+## With a key: scripts and engines
+
+These use a free key from [soundza.com/developers/keys](https://soundza.com/developers/keys) to download. Their searches work without one.
+
+### curl
 
 ```bash
 curl "https://api.soundza.com/v1/sounds/search?q=coin+pickup&type=sound_effect&per_page=5"
@@ -43,7 +110,7 @@ A search returns JSON like this (one result shown, trimmed):
 }
 ```
 
-## JavaScript (Node 18+)
+### JavaScript (Node 18+)
 
 ```js
 const res = await fetch("https://api.soundza.com/v1/sounds/search?q=door+slam&type=sound_effect");
@@ -57,7 +124,7 @@ Search and save a file, with no dependencies: [`examples/search.mjs`](examples/s
 node examples/search.mjs "door slam" ./sounds
 ```
 
-## Python
+### Python
 
 ```python
 import json, urllib.request
@@ -69,7 +136,7 @@ for s in json.load(urllib.request.urlopen(url))["sounds"]:
 
 Search and save a file, standard library only: [`examples/search.py`](examples/search.py).
 
-## Godot 4 (GDScript)
+### Godot 4 (GDScript)
 
 [`examples/godot/fetch_sounds.gd`](examples/godot/fetch_sounds.gd) is an editor script. Open it in the Script editor and run it with File > Run. It searches soundza and saves the sounds into `res://sounds/`, reading your key from the `SOUNDZA_API_KEY` environment variable so it stays out of your project. Then use them like any other audio file:
 
@@ -78,7 +145,7 @@ $AudioStreamPlayer.stream = load("res://sounds/coins-pickup.wav")
 $AudioStreamPlayer.play()
 ```
 
-## Phaser
+### Phaser
 
 Fetch sounds into your assets while you build, then load them as usual. See [`examples/phaser`](examples/phaser/README.md).
 
@@ -87,17 +154,9 @@ this.load.audio("coin", "assets/sounds/coins-pickup.wav");
 this.sound.play("coin");
 ```
 
-## MCP server
+### MCP with a key
 
-Let Claude, Cursor or another agent search and add sounds for you. Setup for other apps is on [soundza.com/developers](https://soundza.com/developers#connect).
-
-**Claude Code** (signs you in with one approval):
-
-```bash
-claude mcp add --transport http soundza https://mcp.soundza.com/mcp/oauth
-```
-
-**Cursor**: add this to `~/.cursor/mcp.json`. It reads your key from the environment, so it stays out of files you might commit.
+Rather send a key than sign in? Point your client at `https://mcp.soundza.com/mcp` with an `Authorization` header. For Cursor, this reads the key from your environment, so it stays out of files you might commit:
 
 ```json
 {
