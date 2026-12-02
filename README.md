@@ -175,10 +175,6 @@ npx skills add soundza/soundza-mcp
 
 You can use every sound for free in personal and commercial projects, with no attribution. You can't resell or share a sound unmodified on its own, or use the sounds to train AI. The full terms are the [Soundza Standard License](https://soundza.com/license), and the API rules (storage, rate limits, removals) are in the [developer docs](https://soundza.com/developers).
 
-## Giving credit
-
-We'd appreciate a link back to https://soundza.com once other people can see what you made. Pick whatever fits your project: "Powered by soundza" next to your sound picker plus a link on your site, a thank-you wherever you share your game, or a line in your video description. There's more at https://soundza.com/developers#credit.
-
 ## License
 
 The example code in this repo is MIT licensed (see [LICENSE](LICENSE)). The sounds themselves are covered by the [Soundza Standard License](https://soundza.com/license).
