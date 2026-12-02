@@ -1,5 +1,6 @@
-# Runs the no-key search examples against the live API on every push, so they
-# can't go stale without anyone noticing. No schedule, on purpose.
+# Runs the no-key examples (search, and a free sample download) against the
+# live API on every push, so they can't go stale without anyone noticing. No
+# schedule, on purpose.
 name: examples
 
 on: push
@@ -15,6 +16,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Lists the free samples and downloads one with no key.
+      - name: Samples with no key
+        run: bash examples/samples.sh coin | grep -q "^Saved soundza-"
       - name: curl
         run: bash examples/search.sh "coin pickup" | grep -q "https://soundza.com/sound/"
       - name: JavaScript
