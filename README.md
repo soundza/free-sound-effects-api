@@ -53,7 +53,7 @@ Any other sound's file needs a key; without one you get `401 missing_key`.
 
 ## Let your agent do it: Claude Code or Cursor
 
-The MCP server lets Claude Code, Cursor or another agent search and add sounds for you. You sign in once in the browser; there's no key to copy. Setup for other apps is on [soundza.com/developers](https://soundza.com/developers#connect).
+The MCP server lets Claude Code, Cursor or another agent search and add sounds for you. In Claude Code you sign in once in the browser, with no key to copy. Setup for other apps is on [soundza.com/developers](https://soundza.com/developers#connect).
 
 **Claude Code:**
 
@@ -61,12 +61,15 @@ The MCP server lets Claude Code, Cursor or another agent search and add sounds f
 claude mcp add --transport http soundza https://mcp.soundza.com/mcp/oauth
 ```
 
-**Cursor:** add this to `~/.cursor/mcp.json`, then click Connect next to soundza in Cursor's MCP settings.
+**Cursor:** add this to `~/.cursor/mcp.json`, with a free key from [soundza.com/developers/keys](https://soundza.com/developers/keys) in your `SOUNDZA_API_KEY` environment variable. It reads the key from your environment, so it stays out of files you might commit.
 
 ```json
 {
   "mcpServers": {
-    "soundza": { "url": "https://mcp.soundza.com/mcp/oauth" }
+    "soundza": {
+      "url": "https://mcp.soundza.com/mcp",
+      "headers": { "Authorization": "Bearer ${env:SOUNDZA_API_KEY}" }
+    }
   }
 }
 ```
@@ -157,19 +160,6 @@ this.sound.play("coin");
 ```
 
 ### MCP with a key
-
-Rather send a key than sign in? Point your client at `https://mcp.soundza.com/mcp` with an `Authorization` header. For Cursor, this reads the key from your environment, so it stays out of files you might commit:
-
-```json
-{
-  "mcpServers": {
-    "soundza": {
-      "url": "https://mcp.soundza.com/mcp",
-      "headers": { "Authorization": "Bearer ${env:SOUNDZA_API_KEY}" }
-    }
-  }
-}
-```
 
 ## Agent skill
 
