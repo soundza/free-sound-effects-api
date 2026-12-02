@@ -19,6 +19,30 @@ curl -LOJ "https://api.soundza.com/v1/sounds/SOUND_ID/file" -H "Authorization: B
 
 Full script: [`examples/search.sh`](examples/search.sh).
 
+A search returns JSON like this (one result shown, trimmed):
+
+```json
+{
+  "page": 1,
+  "per_page": 2,
+  "total_results": 119,
+  "next_page": "https://api.soundza.com/v1/sounds/search?q=coin+pickup&type=SOUND_EFFECT&page=2&per_page=2",
+  "sounds": [
+    {
+      "id": "cmwx9eplk00em08jpj1lh18wc",
+      "url": "https://soundza.com/sound/coins-pickup",
+      "title": "Coins Pickup",
+      "description": "A bright, metallic jingling of coins being collected or dropped. Ideal for game pickups, UI feedback, and reward moments.",
+      "type": "sound_effect",
+      "duration": 1.02,
+      "tags": ["coin", "game", "notification", "metallic", "bright"],
+      "file_extension": "wav",
+      "license": { "name": "Soundza Standard License", "url": "https://soundza.com/license" }
+    }
+  ]
+}
+```
+
 ## JavaScript (Node 18+)
 
 ```js
@@ -84,6 +108,14 @@ claude mcp add --transport http soundza https://mcp.soundza.com/mcp/oauth
     }
   }
 }
+```
+
+## Agent skill
+
+Prefer a skill to an MCP server? Our skill teaches Claude Code, Cursor and other agents to list the sounds a project needs, let you pick from previews, and download only what you chose:
+
+```bash
+npx skills add soundza/soundza-mcp
 ```
 
 ## What you can do with the sounds
