@@ -23,5 +23,5 @@ for s in json.load(sys.stdin)["sounds"]:
 if [ -n "${SOUNDZA_API_KEY:-}" ]; then
   ID=$(echo "$RESULTS" | python3 -c 'import json, sys; print(json.load(sys.stdin)["sounds"][0]["id"])')
   # /file redirects to a short-lived link: -L follows it, -OJ saves it under its own name.
-  curl -sfLOJ "$API/sounds/$ID/file" -H "Authorization: Bearer $SOUNDZA_API_KEY"
+  curl -sfLOJ -w 'Saved %{filename_effective}\n' "$API/sounds/$ID/file" -H "Authorization: Bearer $SOUNDZA_API_KEY"
 fi

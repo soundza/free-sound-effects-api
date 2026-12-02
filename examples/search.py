@@ -6,7 +6,9 @@ Docs: https://soundza.com/developers
 """
 import json
 import os
+import ssl
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -16,8 +18,16 @@ key = os.environ.get("SOUNDZA_API_KEY")
 
 # Search: no key needed (up to 3 pages of 20 results without one).
 params = urllib.parse.urlencode({"q": query, "type": "sound_effect", "per_page": 5})
-with urllib.request.urlopen(f"{API}/sounds/search?{params}") as res:
-    sounds = json.load(res)["sounds"]
+try:
+    with urllib.request.urlopen(f"{API}/sounds/search?{params}") as res:
+        sounds = json.load(res)["sounds"]
+except urllib.error.URLError as e:
+    if isinstance(e.reason, ssl.SSLCertVerificationError):
+        sys.exit(
+            "Python can't verify HTTPS certificates. On macOS with Python from python.org, run\n"
+            "'Install Certificates.command' in your Python folder under /Applications, then try again."
+        )
+    raise
 if not sounds:
     sys.exit(f'No sounds for "{query}"')
 
